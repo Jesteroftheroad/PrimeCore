@@ -12,6 +12,22 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
+## Deploying to Cloudflare Workers
+
+The site deploys to Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare), which keeps server features such as the `/api/quote` route. Configuration lives in `wrangler.jsonc` and `open-next.config.ts`.
+
+```bash
+npm run preview   # build and run locally in workerd (no account needed)
+npm run deploy    # build and deploy (needs Cloudflare auth)
+```
+
+Authentication: run `npx wrangler login`, or set `CLOUDFLARE_API_TOKEN` (and optionally `CLOUDFLARE_ACCOUNT_ID`). An API token created from the **Edit Cloudflare Workers** template is enough.
+
+After the first deploy:
+1. Set the quote delivery secret(s): `npx wrangler secret put QUOTE_WEBHOOK_URL` (or `RESEND_API_KEY` and `QUOTE_TO_EMAIL`).
+2. Update `NEXT_PUBLIC_SITE_URL` in `wrangler.jsonc` to your workers.dev URL or custom domain, then deploy again.
+3. Optionally attach a custom domain under Workers → your worker → Settings → Domains & Routes.
+
 ## Pages
 
 | Route | Purpose |
