@@ -21,6 +21,11 @@ npm run preview   # build and run locally in workerd (no account needed)
 npm run deploy    # build and deploy (needs Cloudflare auth)
 ```
 
+`npm run build` runs the OpenNext build (it calls `next build` via `npm run build:next`), so Cloudflare Workers Builds works with its defaults: build command `npm run build`, deploy command `npx wrangler deploy`.
+
+```bash
+```
+
 Authentication: run `npx wrangler login`, or set `CLOUDFLARE_API_TOKEN` (and optionally `CLOUDFLARE_ACCOUNT_ID`). An API token created from the **Edit Cloudflare Workers** template is enough.
 
 After the first deploy:
